@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style1.css">
+    <title>Admin Panel</title>
+</head>
+<body>
+    <section id="add-item-form" class="add-item">
+    <% if (isAdmin) { %>
+        <h2 class="adminadd">Add an Item for Sale</h2>
+        <form action="/home12" method="post">
+    <% } else { %>
+        <h2 class="adminadd">Access Denied</h2>
+        <p>You do not have permission to access this page.</p>
+    <% } %>
+
+            <label for="name">Item Name:</label>
+            <input type="text" id="item-name" name="name" placeholder="Item name" required>
+
+            <label for="item-description">Description:</label>
+            <textarea id="item-description" name="description" placeholder="Item description" required></textarea>
+
+            <label for="item-image">Image URL:</label>
+            <input type="text" id="item-image" name="image" placeholder="Enter image URL" required>
+
+            <label for="item-price">Price:</label>
+
+            <input type="number" id="item-price" name="price" placeholder="Price in Rupees" required>
+
+            <label for="item-seller">Seller Name:</label>
+            <input type="text" id="item-seller" name="seller" placeholder="Your name" required>
+
+            <button type="submit">Add Item</button>
+        </form>
+    </section>
+</body>
+</html>
+

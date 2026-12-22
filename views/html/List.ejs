@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>List of Items</title>
+    <meta charset="utf-8">
+    <meta name="author" content="">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="description" content="List of Items">
+    <meta name="keywords" content="List of Items">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="stylesheet" href="/combined.min.css?innove" type='text/css'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="//static.sitemantic.com/webbuilder/js/lightbox/src/css/lightbox.css">
+    <link id="theme" rel="stylesheet" href="/default.css?innove" type='text/css'>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans|Lato:400,700,300,100"
+        type='text/css'>
+    <link rel="shortcut icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/images/apple-touch-icon-114x114.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body class="">
+    <header class="blockHeader wb-header logo_left " fixed="false">
+        <div class=" boxWidget">
+            <div class="logoWidget logo logoTextSettingClass     ">
+                <a href="home12" title="">
+                    <img class=""
+                        src="//innove-websites.s3.amazonaws.com/user_uploaded_image/a1729563abfaa9c7c62eee0e32245da8/picture1.png"></a>
+            </div>
+            <div class="navbar navbar-default navbar-static-top ">
+                <div class="navWidget navbar-collapse collapse">
+                    <ul class="parent-nav-ul nav navbar-nav navbar-right">
+                        <li class="dropdown">
+                            <a href="/home12" pageslug="home" linktype="Page" class="siteNavLink">HOME</a>
+                        </li>
+                        <li class="dropdown">
+                            <a href="/about" pageslug="about" linktype="Page" class="siteNavLink">ABOUT</a>
+                        </li>
+                        <li class="dropdown">
+                            <a href="/services" pageslug="services" linktype="Page" class="siteNavLink">SERVICES</a>
+                        </li>
+                        <li class="dropdown">
+                            <a href="/gallery" pageslug="gallery" linktype="Page" class="siteNavLink">GALLERY</a>
+                        </li>
+                        <li class="dropdown">
+                            <a href="/contact" pageslug="contact" linktype="Page" class="siteNavLink">CONTACT</a>
+                        </li>
+                        <% if (isLoggedIn) { %>
+                            <div class="logout">
+                                <form action="/logout" method="POST">
+                                    <button type="submit" class="lgbtn">Logout</button>
+                                </form>
+                            </div>
+                            <% } else { %>
+                                <div class="login">
+                                    <button class="lgbtn"><a href="/login">Login</a></button>
+                                </div>
+                                <% } %>
+
+                    </ul>
+
+                </div>
+
+            </div>
+        </div>
+    </header>
+    <div class="list-items">
+
+        <% datas.forEach(function(item) { %>
+            <div class="item">
+                <div class="image">
+                    <img src="<%= item.image %>" alt="image">
+                </div>
+                <h2>
+                    <%= item.name %>
+                </h2>
+                <p>Price: <%= item.price %>
+                </p>
+                <!-- <p>Description: <%= item.description %> -->
+                </p>
+                <p>Seller: <%= item.seller %>
+                </p>
+                <button class="btn btn-success buynow"
+                    onclick="window.location.href='/show/<%= item._id %>'">View</button>
+                <% if (isAdmin) { %>
+                    <form action="/list/<%= item._id %>/approve" method="POST" style="display:inline;">
+                        <button class="btn btn-success buynow" type="submit">Approve</button>
+                    </form>
+                    <form action="/list/<%= item._id %>/reject" method="POST" style="display:inline;">
+                        <button class="btn btn-danger buynow" type="submit">Reject</button>
+                    </form>
+
+                    <% } %>
+            </div>
+            <% }); %>
+
+    </div>
+    <% if (isAdmin) { %>
+        <button class="addbtn" onclick="window.location.href='/admin'">Add List</button>
+        <% } %>
+            </div>
+            <footer class="footerBefore wb-footer  wb-footer theme-dark-color-11  "
+                style="background: url(//images.unsplash.com/photo-1505236858219-8359eb29e329?ixlib=rb-1.2.1&amp;amp;ixid=eyJhcHBfaWQiOjEyMDd9&amp;amp;auto=format&amp;amp;fit=crop&amp;amp;w=1430&amp;amp;q=80) fixed no-repeat center center;position: relative; background-size: cover;margin-top:0px">
+                <div class="container boxWidget">
+                    <div class="footer-content ">
+                        <div class="row ">
+                            <div class=" col-lg-4 col-md-4 col-sm-12 ">
+                                <div class="footer-logo ">
+                                    <div class="richTextWidget  ">
+                                        <a href="#" style="text-transform: capitalize;">Company Overview</a>
+                                        <p> With a commitment to excellence and customer satisfaction, we strive to
+                                            deliver premium quality and innovative solutions tailored to meet your
+                                            needs.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-12 ">
+                                <div class=" ">
+                                    <div class="richTextWidget  ">
+                                        <h5>Contact</h5>
+                                    </div>
+                                    <div class="richTextWidget footer-links ">
+                                        <ul>
+                                            <li><span style="margin-left: 5px;" class="fa">&#61505;</span><a
+                                                    href="#">Jarurat</a></li>
+                                            <li><span style="margin-left: 3px;" class="fa">&#61589;</span> <a
+                                                    href="#">999 XXX XXXX</a></li>
+                                            <li><span class="fa">&#62134;</span><a href="#">support@jarurat.com</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-12 ">
+                                <div class=" ">
+                                    <div class="richTextWidget  ">
+                                        <h5>Services</h5>
+                                    </div>
+                                    <div class="richTextWidget footer-links ">
+                                        <ul>
+                                            <li><a href="services.ejs?innove">Drafter and Equipment Trading</a></li>
+                                            <li><a href="services.ejs?innove">Previous Year Questions Exchange</a></li>
+                                            <li><a href="services.ejs?innove">Chat and Negotiate Prices</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="container boxWidget">
+                    <div class="footer-copyright ">
+                        <div class="row ">
+                            <div class="richTextWidget col-lg-8 col-md-8 col-sm-12 ">
+                                <p>Copyright 2024 All Rights Reserved. Made by <span
+                                        style="color:#6d6dff;font-weight:800;">Innove.ai</span></p>
+                            </div>
+                            <div class="socialIconsWidget  col-lg-4 col-md-4 col-sm-12   ">
+                                <ul compid="8848099" pageid="0"
+                                    component-data='{"socialIcons":[{"id":"icon1","slug":"facebook","url":"https:\/\/www.facebook.com\/","code":"&amp;#xf09a;"},{"id":"icon2","slug":"twitter","url":"https:\/\/www.twitter.com\/","code":"&amp;#xf099;"},{"id":"icon3","slug":"linkedin","url":"https:\/\/www.linkedin.com\/","code":"&amp;#xf0e1;"}]}'
+                                    class="editSocialIcon">
+                                    <li><a href="https://www.facebook.com/" target="_blank"><span
+                                                class="fa">&#61594;</span></a>
+                                    </li>
+                                    <li><a href="https://www.twitter.com/" target="_blank"><span
+                                                class="fa">&#61593;</span></a>
+                                    </li>
+                                    <li><a href="https://www.linkedin.com/" target="_blank"><span
+                                                class="fa">&#61665;</span></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+</body>

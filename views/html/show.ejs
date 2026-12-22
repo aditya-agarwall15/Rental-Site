@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>HOME</title>
+    <meta charset="utf-8">
+    <meta name="author" content="">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="description" content="HOME">
+    <meta name="keywords" content="HOME">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?v=3.exp"></script>
+    <script type="text/javascript" src="https://afarkas.github.io/lazysizes/lazysizes.min.js"></script>
+    <link rel="stylesheet" href="/combined.min.css?innove" type='text/css'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="//static.sitemantic.com/webbuilder/js/lightbox/src/css/lightbox.css">
+    <link id="theme" rel="stylesheet" href="/default.css?innove" type='text/css'>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans|Lato:400,700,300,100"
+        type='text/css'>
+    <link rel="shortcut icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/images/apple-touch-icon-114x114.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/show.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+    <header class="blockHeader wb-header logo_left " fixed="false">
+        <div class="container boxWidget">
+            <div class="logoWidget logo logoTextSettingClass     ">
+                <a href="home12?innove" title="">
+                    <img class=""
+                        src="//innove-websites.s3.amazonaws.com/user_uploaded_image/a1729563abfaa9c7c62eee0e32245da8/picture1.png"></a>
+            </div>
+            <div class="navbar navbar-default navbar-static-top ">
+                <div class="navWidget navbar-collapse collapse">
+                    <ul class="parent-nav-ul nav navbar-nav navbar-right">
+                        <li class="dropdown">
+                            <a href="/home12" pageslug="home" linktype="Page" class="siteNavLink">HOME</a>
+                        </li>
+                        <li class="dropdown">
+                            <a href="/about" pageslug="about" linktype="Page" class="siteNavLink">ABOUT</a>
+                        </li>
+                        <li class="dropdown">
+                            <a href="/services" pageslug="services" linktype="Page" class="siteNavLink">SERVICES</a>
+                        </li>
+                        <li class="dropdown">
+                            <a href="/gallery" pageslug="gallery" linktype="Page" class="siteNavLink">GALLERY</a>
+                        </li>
+                        <li class="dropdown">
+                            <a href="/contact" pageslug="contact" linktype="Page" class="siteNavLink">CONTACT</a>
+                        </li>
+                        <% if (isLoggedIn) { %>
+                            <div class="logout">
+                                <form action="/logout" method="POST">
+                                    <button type="submit" class="lgbtn">Logout</button>
+                                </form>
+                            </div>
+                            <% } else { %>
+                                <div class="login">
+                                    <button class="lgbtn"><a href="/login">Login</a></button>
+                                </div>
+                                <% } %>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="container header-image-text"></div>
+    </header>
+    <section>
+        <div class="container0">
+            <div class="image-box">
+                <% if (data.image) { %>
+                    <img src="<%= data.image %>" alt="<%= data.name %>" class="image">
+                    <% } %>
+            </div>
+            <div class="detail">
+                <h1>
+                    <%= data.name %>
+                </h1>
+                <p>Price: <%= data.price %>
+                </p>
+                <p class="descriptionname">Description:</p>
+                <textarea name="description" class="description"> <%= data.description %></textarea>
+
+                <p>Seller: <%= data.seller %>
+                </p>
+                <p>Rent for days: </p>
+                <div class="quantity">
+                    <button class="minus" aria-label="Decrease">&minus;</button>
+                    <input type="number" class="input-box" value="1" min="1" max="3">
+                    <button class="plus" aria-label="Increase">&plus;</button>
+                </div>
+                <button class="btn btn-success buynow" onclick="payNow()">Buy</button>
+
+
+                <script>
+                    document.getElementById('reviewForm').addEventListener('submit', function (event) {
+                        event.preventDefault();
+                        const userName = document.getElementById('userName').value;
+                        const reviewText = document.getElementById('reviewText').value;
+
+                        // Here you would typically send the review to the server
+                        console.log('Review submitted:', { userName, reviewText });
+                        alert('Thank you for your review!');
+                    });
+                </script>
+
+                <script>
+                    function payNow() {
+                        const price = parseFloat('<%= data.price %>');
+                        const quantity = parseInt(document.querySelector('.input-box').value);
+                        const totalAmount = price * quantity; // Calculate total amount based on price and quantity
+
+                        console.log('Price:', price);
+                        console.log('Quantity:', quantity);
+                        console.log('Total Amount:', totalAmount);
+
+                        fetch('/api/payment/initiate', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                amount: totalAmount,
+                                currency: 'INR'
+                            })
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                const options = {
+                                    key: 'rzp_test_6q67ZyI236ppC8', // Replace with your Razorpay key ID
+                                    amount: data.amount,
+                                    currency: data.currency,
+                                    order_id: data.id,
+                                    name: "Your Company Name",
+                                    description: "Purchase Description",
+                                    handler: function (response) {
+                                        alert('Payment successful! Payment ID: ' + response.razorpay_payment_id);
+                                        // You can also send the payment ID to your server for verification
+                                    },
+                                    prefill: {
+                                        name: "Customer Name",
+                                        email: "customer@example.com",
+                                        contact: "9999999999"
+                                    },
+                                    notes: {
+                                        address: "Customer Address"
+                                    },
+                                    theme: {
+                                        color: "#F37254"
+                                    }
+                                };
+
+                                const razorpay = new Razorpay(options);
+                                razorpay.open();
+                            })
+                            .catch(error => {
+                                console.error('Error:', error);
+                                alert('Failed to initiate payment');
+                            });
+                    }
+                </script>
+
+            </div>
+        </div>
+    </section>
+    <div class="review-section">
+        <h2>Reviews</h2>
+        <div class="existing-reviews">
+            <% if (reviews && reviews.length> 0) { %>
+                <% reviews.forEach(review=> { %>
+                    <div class="review">
+                            <a href="/review/<%= review._id %>/delete" class="delete-review"><i class="fa-solid fa-trash"></i></a>
+                        
+                        <h3 class="username">Name: <%= review.userName %>
+                        </h3>
+                        <p class="username">Comment: <%= review.reviewText %>
+                        </p>
+                    </div>
+                    <% }); %>
+                        <% } else { %>
+                            <p>No reviews yet.</p>
+                            <% } %>
+        </div>
+        <h2>Add a comment</h2>
+        <form id="reviewForm" action="/review" method="post">
+
+            <input type="hidden" name="itemId" value="<%= data._id %>">
+            <input type="hidden" id="userName" name="userName" value="<% data.name %>" required>
+            <textarea id="reviewText" name="reviewText" placeholder="Your Review" required></textarea>
+            <button type="submit" class="submit"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </div>
+
+    <footer class="footerBefore wb-footer  wb-footer theme-dark-color-11  "
+        style="background: url(//images.unsplash.com/photo-1505236858219-8359eb29e329?ixlib=rb-1.2.1&amp;amp;ixid=eyJhcHBfaWQiOjEyMDd9&amp;amp;auto=format&amp;amp;fit=crop&amp;amp;w=1430&amp;amp;q=80) fixed no-repeat center center;position: relative; background-size: cover;margin-top:0px">
+        <h5>Services</h5>
+        </div>
+        <div class="richTextWidget footer-links ">
+            <ul>
+                <li><a href="services.ejs?innove">Drafter and Equipment Trading</a></li>
+                <li><a href="services.ejs?innove">Previous Year Questions Exchange</a></li>
+                <li><a href="services.ejs?innove">Chat and Negotiate Prices</a></li>
+            </ul>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        <div class="container boxWidget">
+            <div class="footer-copyright ">
+                <div class="row ">
+                    <div class="richTextWidget col-lg-8 col-md-8 col-sm-12 ">
+                        <p>Copyright 2024 All Rights Reserved. Made by <span
+                                style="color:#6d6dff;font-weight:800;">Innove.ai</span></p>
+                    </div>
+                    <div class="socialIconsWidget  col-lg-4 col-md-4 col-sm-12   ">
+                        <ul compid="8848099" pageid="0"
+                            component-data='{"socialIcons":[{"id":"icon1","slug":"facebook","url":"https:\/\/www.facebook.com\/","code":"&amp;#xf09a;"},{"id":"icon2","slug":"twitter","url":"https:\/\/www.twitter.com\/","code":"&amp;#xf099;"},{"id":"icon3","slug":"linkedin","url":"https:\/\/www.linkedin.com\/","code":"&amp;#xf0e1;"}]}'
+                            class="editSocialIcon">
+                            <li><a href="https://www.facebook.com/" target="_blank"><span class="fa">&#61594;</span></a>
+                            </li>
+                            <li><a href="https://www.twitter.com/" target="_blank"><span class="fa">&#61593;</span></a>
+                            </li>
+                            <li><a href="https://www.linkedin.com/" target="_blank"><span class="fa">&#61665;</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        (function () {
+            const quantityContainer = document.querySelector(".quantity");
+            const minusBtn = quantityContainer.querySelector(".minus");
+            const plusBtn = quantityContainer.querySelector(".plus");
+            const inputBox = quantityContainer.querySelector(".input-box");
+
+            updateButtonStates();
+
+            quantityContainer.addEventListener("click", handleButtonClick);
+            inputBox.addEventListener("input", handleQuantityChange);
+
+            function updateButtonStates() {
+                const value = parseInt(inputBox.value);
+                minusBtn.disabled = value <= 1;
+                plusBtn.disabled = value >= parseInt(inputBox.max);
+            }
+
+            function handleButtonClick(event) {
+                if (event.target.classList.contains("minus")) {
+                    decreaseValue();
+                } else if (event.target.classList.contains("plus")) {
+                    increaseValue();
+                }
+            }
+
+            function decreaseValue() {
+                let value = parseInt(inputBox.value);
+                value = isNaN(value) ? 1 : Math.max(value - 1, 1);
+                inputBox.value = value;
+                updateButtonStates();
+                handleQuantityChange();
+            }
+
+            function increaseValue() {
+                let value = parseInt(inputBox.value);
+                value = isNaN(value) ? 1 : Math.min(value + 1, parseInt(inputBox.max));
+                inputBox.value = value;
+                updateButtonStates();
+                handleQuantityChange();
+            }
+
+            function handleQuantityChange() {
+                let value = parseInt(inputBox.value);
+                value = isNaN(value) ? 1 : value;
+                console.log("Quantity changed:", value);
+            }
+        })();
+    </script>
+</body>

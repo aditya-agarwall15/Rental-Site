@@ -1,0 +1,28 @@
+Here is the comprehensive plan for optimizing the website loading time:
+
+### Plan:
+
+1. **Optimize Static File Serving**:
+   - Change the static file serving directory from `views/css` to a dedicated `public` directory. This will help with caching and improve loading times.
+
+2. **Reorganize Middleware**:
+   - Ensure that middleware such as `body-parser` and `cors` are placed before route definitions in `app.js` to enhance performance.
+
+3. **Session Management**:
+   - Review the session configuration in `app.js`. Consider setting `cookie: { secure: true }` in production to improve security and performance.
+
+4. **Database Query Optimization**:
+   - Analyze the database queries in the application, especially those fetching lists. Implement caching strategies or optimize queries to reduce loading times.
+
+5. **Minification and Bundling**:
+   - Ensure that all CSS and JavaScript files, including Bootstrap, are minified and bundled to reduce the number of HTTP requests and the size of files being loaded.
+
+6. **Upgrade Bootstrap**:
+   - Consider upgrading to a newer version of Bootstrap to take advantage of performance improvements and better features.
+
+7. **Asynchronous Loading**:
+   - Load Bootstrap's JavaScript asynchronously to prevent it from blocking the rendering of the page.
+
+### Follow-up Steps:
+- Verify the changes made to the files.
+- Test the website's loading time before and after optimizations to measure improvements.

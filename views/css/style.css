@@ -1,0 +1,61 @@
+/* *{
+    margin: 0;
+    padding: 0;
+    
+} */
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: #f1f1f1;
+    margin-left: 0%;
+    padding-left: 0%;
+}
+header{
+    display: flex;
+    background-color: rgba(0, 0, 0, 0.353);
+
+}
+.list-items{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 100px;
+    width: 100%;
+    padding: 180px;
+
+}
+.navbar{
+    padding-left: 50vw !important;
+}
+.logo_left{
+    padding-left: 2vw;
+}
+.item{
+    box-shadow: 2px 4px 4px 2px #00000062;
+    border: 2px solid #000000;
+    width: 22vw;
+    height: 6x0vh;
+    border-radius: 10px;
+}
+.image{
+    width: 100%;
+    background-color: white;
+    mix-blend-mode: multiply;
+}
+.image img{
+    width: 17vw;
+    background-color: none;
+    height: 30vh;
+    margin-left: 30px ;
+    margin-top: 20px;
+}
+h2{
+    text-align: center;
+}
+p{
+    margin-left: 1vw;
+}
+.buynow{
+    margin-top: 1vh;
+    margin-left: 1vw;
+    margin-bottom: 2vh;
+}
+

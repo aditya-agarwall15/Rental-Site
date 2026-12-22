@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Signup</title>
+    <link rel="stylesheet" href="/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="container">
+    
+    <div class="login-container">
+        <div class="main">
+              	
+            <input type="checkbox" id="chk" aria-hidden="true">
+           
+            <div class="signup">
+                
+                <form action="/signup" method="POST">
+                    <label for="chk" aria-hidden="true">Sign up</label>
+                    <input type="text" name="name" placeholder="Username" required="">
+                    <input type="email" name="email" placeholder="Email Address" required="">
+                    <input type="tel" name="phone" placeholder="Phone Number" required="">
+                    <input type="password" name="password" placeholder="Password" required="">
+                    <button type="submit">Sign Up</button>
+                </form>
+            </div>
+            <div class="login">
+                <form action="/login" method="POST">
+                    <label for="chk" aria-hidden="true">Login</label>
+                    <input type="email" name="email" placeholder="Email" required="">
+                    <input type="password" name="password" placeholder="Password" required="">
+                    <button type="submit">Log In</button>
+                    <a href="/forgot-password" class="fgtpw">Forget password?</a>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
